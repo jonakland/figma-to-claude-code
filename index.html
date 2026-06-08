@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jon Akland — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['Geist Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const projects = [
+      {
+        url: 'technologyreview.com',
+        category: 'Media Website',
+        description: 'System design, information architecture, editorial experience design',
+        attribution: '@MIT Technology Review',
+        cta: 'Read case study',
+        href: '#',
+      },
+      {
+        url: 'knowherenews.ai',
+        category: null,
+        description: null,
+        attribution: null,
+        cta: null,
+        href: '#',
+      },
+      {
+        url: null,
+        category: null,
+        description: null,
+        attribution: null,
+        cta: null,
+        href: '#',
+      },
+      {
+        url: null,
+        category: null,
+        description: null,
+        attribution: null,
+        cta: null,
+        href: '#',
+      },
+    ];
+
+    function SpeechBubble() {
+      return (
+        <div style={{ transform: 'rotate(-15deg)', width: 175, height: 175, position: 'relative', flexShrink: 0 }}>
+          <div style={{
+            width: '100%', height: '100%',
+            backgroundColor: 'white',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+            <span style={{
+              transform: 'rotate(15deg)',
+              fontSize: 80,
+              fontWeight: 700,
+              lineHeight: 1,
+              fontFamily: "'Caveat', cursive",
+              userSelect: 'none',
+            }}>
+              yo
+            </span>
+          </div>
+          {/* Tail */}
+          <div style={{
+            position: 'absolute',
+            bottom: -10,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: 0,
+            height: 0,
+            borderLeft: '9px solid transparent',
+            borderRight: '9px solid transparent',
+            borderTop: '12px solid white',
+          }} />
+        </div>
+      );
+    }
+
+    function LinkedInIcon() {
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      );
+    }
+
+    function MailIcon() {
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <polyline points="2,4 12,13 22,4" />
+        </svg>
+      );
+    }
+
+    function ProjectCard({ url, category, description, attribution, cta, href }) {
+      return (
+        <div style={{
+          flexShrink: 0,
+          width: 300,
+          height: 500,
+          borderRadius: 24,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: 32,
+          backgroundColor: '#FFCC4B',
+          boxShadow: '0 0 0 1.5px rgba(0,0,0,0.10), 0 8px 32px rgba(0,0,0,0.08)',
+        }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {url && (
+              <p style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: '#000', lineHeight: 1.3 }}>
+                {url}
+              </p>
+            )}
+            {category && (
+              <p style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: '#383838', lineHeight: 1.4 }}>
+                {category}
+              </p>
+            )}
+            {description && (
+              <p style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: '#383838', lineHeight: '16px' }}>
+                {description}
+              </p>
+            )}
+            {attribution && (
+              <p style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: '#383838', lineHeight: 1.4 }}>
+                {attribution}
+              </p>
+            )}
+          </div>
+
+          {cta && (
+            <a href={href} style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              alignSelf: 'flex-start',
+              border: '1px solid black',
+              borderRadius: 9999,
+              padding: '7px 22px',
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 11,
+              color: '#000',
+              textDecoration: 'none',
+              cursor: 'pointer',
+              transition: 'background 0.15s, color 0.15s',
+            }}
+            onMouseEnter={e => { e.target.style.backgroundColor = '#000'; e.target.style.color = '#FFCC4B'; }}
+            onMouseLeave={e => { e.target.style.backgroundColor = 'transparent'; e.target.style.color = '#000'; }}
+            >
+              {cta}
+            </a>
+          )}
+        </div>
+      );
+    }
+
+    function Portfolio() {
+      return (
+        <div style={{ minHeight: '100vh', width: '100%', backgroundColor: '#FFCC4B' }}>
+          <div style={{
+            maxWidth: 1440,
+            margin: '0 auto',
+            padding: '48px 40px',
+            minHeight: '100vh',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 64,
+          }}>
+
+            {/* Left bio column */}
+            <div style={{ width: 240, flexShrink: 0, display: 'flex', flexDirection: 'column', paddingTop: 16 }}>
+              <SpeechBubble />
+
+              {/* Name + title */}
+              <div style={{ marginTop: 40 }}>
+                <p style={{ fontSize: 18, color: '#000', lineHeight: 1.3, margin: 0 }}>Jon Akland</p>
+                <p style={{ fontSize: 18, fontWeight: 700, color: '#000', lineHeight: 1.3, margin: 0 }}>Product Design</p>
+              </div>
+
+              {/* Bio */}
+              <p style={{
+                marginTop: 16,
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 12,
+                lineHeight: '18px',
+                color: '#383838',
+              }}>
+                I'm a hands-on design leader, running cross-functional product development teams from discovery through delivery.
+                <br /><br />
+                On the weekends I'm a flower farmer.
+              </p>
+
+              {/* Social icons */}
+              <div style={{ marginTop: 24, display: 'flex', alignItems: 'center', gap: 16, color: '#000' }}>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer"
+                  style={{ color: 'inherit', opacity: 1, transition: 'opacity 0.15s', display: 'flex' }}
+                  aria-label="LinkedIn"
+                  onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
+                  onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                >
+                  <LinkedInIcon />
+                </a>
+                <a href="mailto:hello@example.com"
+                  style={{ color: 'inherit', opacity: 1, transition: 'opacity 0.15s', display: 'flex' }}
+                  aria-label="Email"
+                  onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
+                  onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                >
+                  <MailIcon />
+                </a>
+              </div>
+            </div>
+
+            {/* Project cards */}
+            <div style={{
+              display: 'flex',
+              gap: 20,
+              overflowX: 'auto',
+              flex: 1,
+              paddingTop: 16,
+              paddingBottom: 16,
+            }}>
+              {projects.map((project, i) => (
+                <ProjectCard key={i} {...project} />
+              ))}
+            </div>
+
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<Portfolio />);
+  </script>
+</body>
+</html>
